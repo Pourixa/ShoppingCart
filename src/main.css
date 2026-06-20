@@ -1,0 +1,77 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+    padding: 0;
+    margin:0;
+    font-family: Roboto;
+}
+#root {
+    width: 100vw;
+    display: grid;
+}
+:root
+{
+    --second: #e63946ff;
+--honeydew: #f1faeeff;
+--accent: #a8dadcff;
+--cerulean: #457b9dff;
+--dominant: #1d3557ff;
+}
+
+/* header */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1em;
+    align-items: center;
+    background-color: var(--second);
+}
+
+header > ul {
+    display: flex;
+    list-style-type: none;
+    justify-content: space-between;
+    min-width: 25%;
+    padding-right: 1em;
+}
+header > ul > li > h2 {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.3s ease-out;
+}
+
+header > ul > li:hover > h2 {
+    text-decoration-color: black;
+}
+
+header > ul > li {
+    transition: all 0.3s ease-out;
+}
+
+header > ul > li:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+
+header > ul > li:last-child{
+    display: flex;
+    
+}
+
+header > ul > li > span {
+    background-color: var(--accent); 
+    border-radius: 5px;
+    max-height: fit-content;
+    padding: 0.125em;
+    position:relative;
+    transform: translate(-0.5em,-0.5em);
+}
+
+header svg {
+    height: 29.6px;
+    width: 29.6px;
+}
