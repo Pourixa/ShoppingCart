@@ -1,0 +1,35 @@
+.article {
+display: flex;
+text-align: justify;
+color: #a8dadcff;
+justify-content: space-around;
+align-items: center;
+}
+.article > img {
+width: 150px;
+height: 150px;
+border-radius: 10px;
+box-shadow: 0 0 10px black;
+transition: all 0.3s ease-in-out;
+}
+
+.article > img:hover {
+transform: scale(1.2);
+}
+.article > p {
+    max-width: 75%;
+}
+
+.articles
+{
+height: 100%;
+display: grid;
+padding: 2em;
+justify-content: space-between;
+background-color: #1d3557ff;
+}
+
+.articles >article:nth-child(2n)>p
+{
+order:-1;
+}
