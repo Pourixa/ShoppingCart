@@ -18,6 +18,8 @@
 --accent: #a8dadcff;
 --cerulean: #457b9dff;
 --dominant: #1d3557ff;
+overflow-x:hidden;
+
 }
 
 /* header */
@@ -25,6 +27,7 @@ header {
     display: flex;
     justify-content: space-between;
     padding: 1em;
+    padding-left: 3em;
     align-items: center;
     background-color: var(--second);
 }
@@ -74,4 +77,11 @@ header > ul > li > span {
 header svg {
     height: 29.6px;
     width: 29.6px;
+}
+
+/* homePage */
+
+.home{
+    display: grid;
+    grid-template-rows: 0.35fr 2fr 2fr 0.35fr;
 }

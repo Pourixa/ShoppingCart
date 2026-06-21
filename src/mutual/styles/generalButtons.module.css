@@ -1,0 +1,20 @@
+.btn {
+    background-color:#e63946ff ;
+    max-width: fit-content;
+    padding: 1em;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px black;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover
+{
+    cursor: pointer;
+    transform: translate(0,-0.5em);
+}
+
+.btn:active {
+    cursor:crosshair;
+    transform: scale(0.9) ;
+}
