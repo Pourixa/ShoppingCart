@@ -10,7 +10,7 @@ function Header({cart})
             <h2>|</h2>
             <li>
                 <ShoppingCart/>
-                <span>99+</span>
+                <span>{cart.length >=1 && cart.length <= 99 ? cart.length : cart.length == 0 ? null : "99+"}</span>
             </li>
         </ul>
     </header>

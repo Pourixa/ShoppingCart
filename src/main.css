@@ -70,7 +70,7 @@ header > ul > li > span {
     background-color: var(--accent); 
     border-radius: 5px;
     max-height: fit-content;
-    padding: 0.125em;
+    /* padding: 0.125em; */
     position:relative;
     transform: translate(-0.5em,-0.5em);
 }

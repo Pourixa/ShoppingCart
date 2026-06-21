@@ -2,6 +2,7 @@ import { Header } from "../mutual/header";
 import { Articles } from "./articles";
 import { Hero } from "./hero";
 import {Footer} from "../mutual/footer"
+import { useState } from "react";
 const articles = [{
     imageSrc:"img/article1.png",
     description:"Our passionate team painstakingly plays, reviews, and selects every title, from obscure indie masterpieces to blockbuster hits. We travel to gaming expos and scout online communities to curate a collection you won't find anywhere else. Every month, we feature a unique selection that challenges and delights, ensuring your next great adventure is always within reach."
@@ -16,8 +17,9 @@ const articles = [{
 }
 ]
 
-function HomePage({cart})
+function HomePage()
 {
+    const [cart,setCart] = useState({length:0,items:[]})
     return <div className="home">
     <Header cart={cart}/>
     <Hero/>
