@@ -40,33 +40,33 @@ header > ul {
     min-width: 25%;
     padding-right: 1em;
 }
-header > ul > li > h2 {
+header > ul > a > h2 {
     text-decoration: underline;
     text-underline-offset: 5px;
     text-decoration-color: transparent;
     transition: text-decoration-color 0.3s ease-out;
 }
 
-header > ul > li:hover > h2 {
+header > ul > a:hover > h2 {
     text-decoration-color: black;
 }
 
-header > ul > li {
+header > ul > a {
     transition: all 0.3s ease-out;
 }
 
-header > ul > li:hover {
+header > ul > a:hover {
     transform: scale(1.1);
     cursor: pointer;
 }
 
 
-header > ul > li:last-child{
+header > ul > a:last-child{
     display: flex;
     
 }
 
-header > ul > li > span {
+header > ul > a > span {
     background-color: var(--accent); 
     border-radius: 5px;
     max-height: fit-content;
@@ -79,7 +79,6 @@ header svg {
     height: 29.6px;
     width: 29.6px;
 }
-
 /* Footer */
 footer{
     display: flex;
