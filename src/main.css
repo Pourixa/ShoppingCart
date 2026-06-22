@@ -114,3 +114,46 @@ transform: rotate(360deg) scale(1.5);
 footer svg:first-child:hover {
 transform: scale(1.5);
 }
+
+/* error */
+
+.error {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1em;
+    border: 10px solid black;
+    padding: 2em;
+    width: 250px;
+}
+
+.error > div {
+width: 100%;
+display: flex;
+justify-content: space-around;
+}
+
+.error > h2 {
+    display: flex;
+    gap: 2px;
+}
+
+.error > h2 > div {
+animation: upNDown 0.5s ease-in-out  infinite  alternate-reverse;
+}
+
+@keyframes upNDown {
+    from
+    {
+        transform: translate(0,-0.5em);
+    }
+    to{
+        transform: translate(0,.5em);
+    }
+}

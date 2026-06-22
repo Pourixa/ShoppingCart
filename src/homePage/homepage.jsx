@@ -6,7 +6,7 @@ import { useState } from "react";
 
 function HomePage()
 {
-    const [cart,setCart] = useState({length:0,items:[]})
+    const [cart,setCart] = useState([])
     
     return <>
         <Header cart={cart}/>

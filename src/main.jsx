@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { HomePage } from './homePage/homepage.jsx';
 import { Articles } from "./homePage/articles";
 import { Hero } from "./homePage/hero";
+import { ErrorPage } from './notFoundPage/notFound.jsx';
 import "./main.css"
 
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter(
 [  {
   path:"/",
   element:<HomePage/>,
+  errorElement:<ErrorPage/>,
   children:[
     {index:true , element: <>
     <Hero/>
