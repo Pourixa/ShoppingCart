@@ -16,7 +16,7 @@
     --second: #e63946ff;
 --honeydew: #f1faeeff;
 --accent: #a8dadcff;
---cerulean: #457b9dff;
+--cerulean: #4571b9dff;
 --dominant: #1d3557ff;
 
 }
@@ -31,6 +31,7 @@ header {
     background-color: var(--second);
     position: sticky;
     top:0;
+z-index: 999999;
 }
 
 header > ul {
@@ -156,4 +157,73 @@ animation: upNDown 0.5s ease-in-out  infinite  alternate-reverse;
     to{
         transform: translate(0,.5em);
     }
+}
+
+/* loading */
+.loading {
+    position: absolute;
+    left: 50%;
+    top:50%;
+    transform: translate(-50%,-50%);
+
+}
+
+.loading > svg {
+        width: 100px;
+    height: 100px;
+    animation: loading 1s ease-in-out infinite  ;
+}
+
+@keyframes loading {
+    from {
+        transform: rotate(0);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* shop */
+
+#shop {
+display: grid;
+grid-template-columns: auto auto auto auto ;
+padding: 1em;
+gap: 0.5em;
+background-color: var(--dominant);
+}
+
+#pageNumber
+{
+    display: grid;
+    grid-auto-flow: column;
+    grid-column: 2/4;
+    background-color: white;
+    grid-template-columns: auto auto auto auto;
+    place-items: center;
+    padding: 0.5em;
+    border-radius: 5em;
+    font-size: large;
+    margin-top: 0.5em;
+}
+
+#pageNumber svg
+{
+    background-color: var(--second);
+    width: 50%;
+    height: 2em;
+    padding: 0.25em;
+    border-radius: 26px;
+    transition: all ease-in-out 0.3s ;
+}
+
+#pageNumber svg:hover
+{
+cursor: pointer;
+}
+
+#pageNumber svg:active
+{
+background-color: rgb(155, 38, 48);
 }

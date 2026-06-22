@@ -1,0 +1,108 @@
+import { useOutletContext } from "react-router";
+import { FaPlaystation , FaXbox ,  } from "react-icons/fa";
+import { MdOutlineLaptopChromebook } from "react-icons/md";
+import { useEffect, useState } from "react";
+import {key} from "./apiKey"
+import { LoadingPage } from "./loadingPage";
+import {Item} from "./item"
+import {PageNumber} from "./pageNumbers"
+const MAX_PRICE = 80;
+
+const platform = ((Name,Icon) => {
+    return {
+        name:Name,
+        icon:Icon
+    }
+})
+
+const platforms = ((platformsJSON) => {
+    const platformsSet =[];
+    let xbox = false ,pc = false ,ps = false
+    for(const platformObj of platformsJSON)
+    {
+        if(!xbox && platformObj.platform.name.toLowerCase().includes("xbox"))
+            {platformsSet.push(platform(platformObj.name,<FaXbox/>)) ; xbox =true;}
+        else if (!ps & platformObj.platform.name.toLowerCase().includes("playstation"))
+            {platformsSet.push(platform(platformObj.name,<FaPlaystation/>)) ; ps = true;}
+        else if (!pc && platformObj.platform.name.toLowerCase().includes("pc"))
+            {platformsSet.push(platform(platformObj.name,<MdOutlineLaptopChromebook/>)) ; pc = true;}
+        }   
+        return platformsSet;
+})
+
+function ratingPrice(rating,ratingTop)
+{
+    const ratio = MAX_PRICE / ratingTop
+    return (rating * ratio).toFixed(2);
+}
+
+const item = ((Title,ImgSrc,Platforms,Rating , RatingTop) => {
+    return {
+        title:Title,
+        price:ratingPrice(Rating,RatingTop),
+        src:ImgSrc,
+        platforms:platforms(Platforms),
+        rating:Rating,
+        ratingTop:RatingTop,
+        inCart:false,
+        quantity:1,
+
+    }
+})
+
+function ShopPage()
+{
+    const [pageNumber,setPageNumber] = useState(2)
+    const [cart , setCart] = useOutletContext();
+    const [loading , setLoading] = useState(true)
+    const [error, setError] = useState(false)
+    const [games,setGames] = useState([])
+    useEffect(() => {
+        async function getGames()
+        {
+            try{
+            const response = await fetch(`https://api.rawg.io/api/games?key=${key}&page=${pageNumber}&page_size=8`)
+            const resultsObj  = await response.json();
+            const results = resultsObj.results;
+            const pageGames = [];
+            for(const game of results)
+            {
+            pageGames.push(item(game["name"],game["background_image"],game["platforms"],game["rating"],game["rating_top"]))
+            }
+            setGames([...games,...pageGames])
+            }
+            catch(error)
+            {
+                setError(true)
+                console.log(error)
+            }
+            finally
+            {
+                setLoading(false)
+            }
+        }
+    getGames();
+    },[pageNumber])
+
+
+if(loading)
+    return <LoadingPage/>
+if(error)
+    return <div>
+        <h1>
+            THERE WAS AN ERROR GETTING THE DATA!
+        </h1>
+        <h1>
+            CHECK THE CONSOLE FOR MORE INFORMATION!
+        </h1>
+    </div>
+return <div id="shop">
+{games.map((game,index) => {
+return <Item game = {game} key={game.title + index}/>
+})}
+<PageNumber pageNumber = {pageNumber} setPage = {setPageNumber}/>
+</div>
+}
+
+
+export {ShopPage}

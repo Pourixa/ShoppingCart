@@ -10,7 +10,7 @@ function HomePage()
     
     return <>
         <Header cart={cart}/>
-        <Outlet/>
+        <Outlet context={[cart,setCart]}/>
         <Footer/>
     </>
 }

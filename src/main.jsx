@@ -5,6 +5,7 @@ import { HomePage } from './homePage/homepage.jsx';
 import { Articles } from "./homePage/articles";
 import { Hero } from "./homePage/hero";
 import { ErrorPage } from './notFoundPage/notFound.jsx';
+import {ShopPage} from "./shopPage/shopPage.jsx"
 import "./main.css"
 
 
@@ -33,7 +34,8 @@ const router = createBrowserRouter(
         <Articles listOfArticles={articles}/>
         </>},
     {path:"shop",
-    element:<h2>HI babhe</h2>},  
+    element:<ShopPage/>
+  },  
     {path:"cart",
     element:<h1>bye</h1>}]
   }])
