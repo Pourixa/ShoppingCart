@@ -2,10 +2,10 @@ import { useOutletContext } from "react-router";
 import { FaPlaystation , FaXbox ,  } from "react-icons/fa";
 import { MdOutlineLaptopChromebook } from "react-icons/md";
 import { useEffect, useState } from "react";
-import {key} from "./apiKey"
 import { LoadingPage } from "./loadingPage";
 import {Item} from "./item"
 import {PageNumber} from "./pageNumbers"
+const key = import.meta.env.VITE_RAWG_API_KEY
 const MAX_PRICE = 80;
 
 const platform = ((Name,Icon) => {

@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 prototype/shoppingCartSensetive.svg
 src/shopPage/apiKey.js
+
+.env
