@@ -7,7 +7,7 @@
 --dominant: #1d3557ff;
 }
 .hero {
-    background-image:url("blur-background.png") ;
+    background-image:url("public/blur-background.png") ;
     background-size: cover;
     color: white;
     font-size: x-large;
