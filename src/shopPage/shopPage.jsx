@@ -52,7 +52,7 @@ const item = ((Title,ImgSrc,Platforms,Rating , RatingTop) => {
 
 function ShopPage()
 {
-    const [pageNumber,setPageNumber] = useState(2)
+    const [pageNumber,setPageNumber] = useState(1)
     const [cart , setCart] = useOutletContext();
     const [loading , setLoading] = useState(true)
     const [error, setError] = useState(false)
@@ -60,6 +60,7 @@ function ShopPage()
     useEffect(() => {
         async function getGames()
         {
+            setLoading(true);
             try{
             const response = await fetch(`https://api.rawg.io/api/games?key=${key}&page=${pageNumber}&page_size=8`)
             const resultsObj  = await response.json();
@@ -69,7 +70,13 @@ function ShopPage()
             {
             pageGames.push(item(game["name"],game["background_image"],game["platforms"],game["rating"],game["rating_top"]))
             }
-            setGames([...games,...pageGames])
+            setGames(prev => {
+                const a = [...prev];
+                if(prev[pageNumber-1] == undefined)
+                {a[pageNumber-1]=pageGames
+                return a;}
+                else return prev
+            })
             }
             catch(error)
             {
@@ -84,6 +91,8 @@ function ShopPage()
     getGames();
     },[pageNumber])
 
+if(!games[pageNumber-1])
+    return <LoadingPage/>
 
 if(loading)
     return <LoadingPage/>
@@ -97,8 +106,10 @@ if(error)
         </h1>
     </div>
 return <div id="shop">
-{games.map((game,index) => {
-return <Item game = {game} key={game.title + index}/>
+
+{
+games[pageNumber-1].map((game,index) => {
+return <Item game = {game} key={game.title + index} setCart={setCart} setGame={setGames}  index={index} pageNumber={pageNumber}/>
 })}
 <PageNumber pageNumber = {pageNumber} setPage = {setPageNumber}/>
 </div>

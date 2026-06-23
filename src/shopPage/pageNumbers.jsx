@@ -4,9 +4,9 @@ function PageNumber({pageNumber,setPage})
 {
     return <div id="pageNumber">
         {pageNumber > 1 && <><p>{pageNumber-1}</p>
-        <ArrowLeft/></>}
+        <ArrowLeft onClick={()=>setPage(pageNumber-1)}/></>}
         <p>{pageNumber}</p>
-        <ArrowRight/>
+        <ArrowRight onClick={()=>setPage(pageNumber+1)}/>
         <p>{pageNumber+1}</p>
     </div>
 }
