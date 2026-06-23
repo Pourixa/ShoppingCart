@@ -36,7 +36,7 @@ function ratingPrice(rating,ratingTop)
     return (rating * ratio).toFixed(2);
 }
 
-const item = ((Title,ImgSrc,Platforms,Rating , RatingTop) => {
+const item = ((Title,ImgSrc,Platforms,Rating , RatingTop, PageNumber , Index) => {
     return {
         title:Title,
         price:ratingPrice(Rating,RatingTop),
@@ -46,6 +46,8 @@ const item = ((Title,ImgSrc,Platforms,Rating , RatingTop) => {
         ratingTop:RatingTop,
         inCart:false,
         quantity:1,
+        pageNumber:PageNumber,
+        index:Index,
 
     }
 })
@@ -53,10 +55,9 @@ const item = ((Title,ImgSrc,Platforms,Rating , RatingTop) => {
 function ShopPage()
 {
     const [pageNumber,setPageNumber] = useState(1)
-    const [cart , setCart] = useOutletContext();
+    const [cart , setCart,games,setGames] = useOutletContext();
     const [loading , setLoading] = useState(true)
     const [error, setError] = useState(false)
-    const [games,setGames] = useState([])
     useEffect(() => {
         async function getGames()
         {
@@ -66,9 +67,10 @@ function ShopPage()
             const resultsObj  = await response.json();
             const results = resultsObj.results;
             const pageGames = [];
-            for(const game of results)
+            for(let i = 0; i<results.length ;i++ )
             {
-            pageGames.push(item(game["name"],game["background_image"],game["platforms"],game["rating"],game["rating_top"]))
+            const game = results[i]
+            pageGames.push(item(game["name"],game["background_image"],game["platforms"],game["rating"],game["rating_top"],pageNumber,i))
             }
             setGames(prev => {
                 const a = [...prev];

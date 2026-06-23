@@ -16,7 +16,7 @@
     --second: #e63946ff;
 --honeydew: #f1faeeff;
 --accent: #a8dadcff;
---cerulean: #4571b9dff;
+--cerulean: #4571b9df;
 --dominant: #1d3557ff;
 
 }
@@ -31,7 +31,7 @@ header {
     background-color: var(--second);
     position: sticky;
     top:0;
-z-index: 999999;
+z-index: 99;
 }
 
 header > ul {
@@ -228,4 +228,69 @@ cursor: pointer;
 #pageNumber svg:active
 {
 background-color: rgb(155, 38, 48);
+}
+
+/* Cart */
+
+#cart {
+    position: fixed;
+    background-color:  #4571b9;
+    height: 90vh;
+    text-align: center;
+    width: 50%;
+    display: grid;
+    place-items: center;
+    grid-template-rows: 0.5fr;
+    grid-auto-rows: 3fr;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 100;
+    transition: all 0.3s ease-in-out;
+    border-radius: 20px;
+
+}
+
+.closeCart
+{
+    top: 5vh;
+    left: 50.5vw;
+    transform: translate(50vw);
+}
+.openCart
+{
+    top: 5vh;
+    left: 50.5vw;
+
+}
+
+#cart > div:first-child {
+    display: flex;
+    justify-content: space-around;
+    padding: 2em;
+    align-items: center;
+    width: 100%;
+}
+
+#cart >div svg {
+    background-color: var(--second);
+    padding: 0.5em;
+    padding-left: 2em;
+    padding-right: 2em;
+    border-radius: 20px;
+    height: 2em;
+    width: 2em;
+    transition: all 0.3s ease-in-out;
+}
+
+#cart >div svg:hover {
+cursor: pointer;
+}
+
+#cart >div svg:active {
+background-color: rgb(155, 38, 48)
+}
+
+.blured 
+{
+    filter: blur(5px);
 }

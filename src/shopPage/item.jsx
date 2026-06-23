@@ -19,7 +19,7 @@
                 return cp;
             })
             setCart(prev => {
-                return [...prev , game]
+                return [...prev , [pageNumber-1,index]]
             })
         }
 

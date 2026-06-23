@@ -1,4 +1,3 @@
-import js from "@eslint/js"
 import styles from "./styles/quantity.module.css"
 
 function Quantity({game,setGame , index,pageNumber})
@@ -6,7 +5,7 @@ function Quantity({game,setGame , index,pageNumber})
     
     function dec()
     {
-        if(game.quantity>1 && !game.inCart)
+        if(game.quantity>1)
         {
             setGame(prev => {
                 const arr =[]
@@ -22,18 +21,16 @@ function Quantity({game,setGame , index,pageNumber})
                 return cp;
             })
         }
-        else if (game.quantity<=1 )
+        else
         {
             alert("Can not decrease under 1")
         }
-        else 
-            alert("change the quantity through the cart!")
     }
 
         function inc()
     {
-        if(!game.inCart)
-{        setGame(prev => {
+
+      setGame(prev => {
             const arr =[]
             prev[pageNumber-1].map((g,i) => {
                 const obj = {
@@ -45,9 +42,7 @@ function Quantity({game,setGame , index,pageNumber})
             const cp = [...prev];
             cp[pageNumber-1] = arr;
             return cp;
-        })}
-        else
-            alert("change the quantity through the cart!")
+        })
     }
     return <div className={`${styles.quantity}`}>
         <span onClick={dec}>-</span>

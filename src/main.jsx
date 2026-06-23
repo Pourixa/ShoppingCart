@@ -35,9 +35,7 @@ const router = createBrowserRouter(
         </>},
     {path:"shop",
     element:<ShopPage/>
-  },  
-    {path:"cart",
-    element:<h1>bye</h1>}]
+  },]
   }])
 createRoot(document.getElementById('root')).render(
   <StrictMode>
