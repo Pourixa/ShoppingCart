@@ -33,16 +33,17 @@ const platforms = ((platformsJSON) => {
 function ratingPrice(rating,ratingTop)
 {
     const ratio = MAX_PRICE / ratingTop
+
     return (rating * ratio).toFixed(2);
 }
 
 const item = ((Title,ImgSrc,Platforms,Rating , RatingTop, PageNumber , Index) => {
     return {
         title:Title,
-        price:ratingPrice(Rating,RatingTop),
+        price:ratingPrice((Rating > RatingTop) ? (Rating - (Rating - RatingTop)) : Rating,RatingTop),
         src:ImgSrc,
         platforms:platforms(Platforms),
-        rating:Rating,
+        rating:(Rating > RatingTop) ? (Rating - (Rating - RatingTop)) : Rating,
         ratingTop:RatingTop,
         inCart:false,
         quantity:1,
